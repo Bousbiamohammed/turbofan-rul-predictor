@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turbofan RUL Predictor - Predictive Maintenance AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Turbofan Engine RUL Predictor</h1>
+    <p class="sub">
+      How many flight cycles does this engine have left before failure?
+      A gradient-boosting model trained on NASA's CMAPSS turbofan
+      degradation dataset (FD001) answers from 17 sensor readings.
+      Inference runs <strong>entirely in your browser</strong> - no server,
+      no uploads, no external libraries.
+    </p>
+  </header>
+
+  <section class="panel">
+    <h2>1. Pick a real test engine</h2>
+    <p class="hint">These are actual engines from the NASA test set, at
+    different degradation stages. The ground-truth answer is shown so you
+    can judge the model yourself.</p>
+    <div id="examples" class="examples"></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Sensor readings <span class="hint">(editable - try your own values)</span></h2>
+    <div id="inputs" class="grid"></div>
+  </section>
+
+  <section class="panel result-panel">
+    <h2>3. Prediction</h2>
+    <div class="result">
+      <div class="rul-number"><span id="rul">--</span><small>cycles remaining</small></div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <p id="verdict" class="verdict"></p>
+      <p id="truth" class="truth"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Model: gradient boosting (200 trees, depth 3), RUL capped at
+    <span id="cap"></span> cycles. Test performance on 100 unseen engines:
+    RMSE <span id="rmse"></span> cycles, MAE <span id="mae"></span> cycles.
+    Dataset: A. Saxena &amp; K. Goebel, NASA Ames Prognostics Data Repository,
+    CMAPSS FD001 (PHM 2008). Built AI-assisted as a learning project. These
+    are benchmark numbers on a research dataset, not a tool for real
+    maintenance decisions.</p>
+  </footer>
+</main>
+<script src="model-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
