@@ -60,23 +60,24 @@ pip install -r requirements.txt
 python train_model.py
 ```
 
-The script reads the CMAPSS files in this repo, trains, prints test metrics,
-and rewrites `rul_model.json` (the demo's `model-data.js` is generated from
-the same export).
+The script downloads the three CMAPSS FD001 files on first run (they are
+public but not committed to this repo), trains, prints test metrics, and
+rewrites `rul_model.json` (the demo's `model-data.js` is generated from the
+same export).
 
 ## Repo layout
 
 Everything sits at the repo root so GitHub Pages can serve the demo directly:
 
 ```
-train_model.py          full pipeline: features, training, evaluation, export
-train_FD001.txt         NASA CMAPSS FD001 training trajectories
-test_FD001.txt          NASA CMAPSS FD001 test trajectories
-RUL_FD001.txt           ground-truth RUL for the test engines
+train_model.py          full pipeline: download, features, training, evaluation, export
 rul_model.json          exported model + scaler + example engines
 sample_predictions.csv  first 10 test-set predictions
 index.html / app.js / style.css / model-data.js   browser demo
 ```
+
+The raw CMAPSS files (train/test trajectories, ground-truth RUL) download
+automatically on first run - see `DATA_URLS` in `train_model.py`.
 
 ## Dataset
 
