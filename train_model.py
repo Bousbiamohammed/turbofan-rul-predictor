@@ -10,7 +10,8 @@ Pipeline:
   4. Standardize sensor features using TRAIN statistics only.
   5. Train a gradient-boosting regressor.
   6. Evaluate on the last cycle of each test engine (RMSE / MAE).
-  7. Export the model + scaler + example engines to JSON so the
+  7. Download the CMAPSS data files on first run (not committed).
+  8. Export the model + scaler + example engines to JSON so the
      companion web demo (repo root, served by GitHub Pages) can run inference entirely in the
      browser with no server and no external dependencies.
 
@@ -25,6 +26,24 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+DATA_URLS = {
+    # NASA CMAPSS FD001, mirrored verbatim from the NASA Ames Prognostics
+    # Data Repository. Downloaded on first run; not committed to the repo.
+    "train_FD001.txt": "https://raw.githubusercontent.com/edwardzjl/CMAPSSData/master/train_FD001.txt",
+    "test_FD001.txt": "https://raw.githubusercontent.com/edwardzjl/CMAPSSData/master/test_FD001.txt",
+    "RUL_FD001.txt": "https://raw.githubusercontent.com/edwardzjl/CMAPSSData/master/RUL_FD001.txt",
+}
+
+
+def ensure_data():
+    import os
+    import urllib.request
+    for name, url in DATA_URLS.items():
+        if not os.path.exists(name):
+            print(f"Downloading {name} ...")
+            urllib.request.urlretrieve(url, name)
+
 
 RUL_CAP = 125
 SETTING_COLS = [f"setting_{i}" for i in range(1, 4)]
@@ -55,6 +74,7 @@ def load_split(path, rul_path=None):
 
 
 def main():
+    ensure_data()
     train = load_split("train_FD001.txt")
     test_last = load_split("test_FD001.txt", "RUL_FD001.txt")
 
