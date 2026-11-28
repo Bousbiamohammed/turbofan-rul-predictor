@@ -80,9 +80,10 @@ function run() {
   barEl.style.width = pct + '%';
   barEl.className = rul < 25 ? 'danger' : rul < 60 ? 'warn' : 'ok';
   verdictEl.textContent =
-    rul < 25 ? 'Critical: schedule maintenance immediately.' :
-    rul < 60 ? 'Degrading: plan maintenance soon.' :
-               'Healthy: remaining life within normal range.';
+    (rul < 25 ? 'Simulated status: severe degradation.' :
+    rul < 60 ? 'Simulated status: moderate wear.' :
+               'Simulated status: healthy range.') +
+    ' Benchmark demo on research data, not a maintenance recommendation.';
   if (currentExample) {
     truthEl.textContent =
       `Ground truth for engine ${currentExample.engine}: ` +
